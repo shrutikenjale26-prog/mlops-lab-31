@@ -10,6 +10,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import pytest
+from hypothesis import given
+from hypothesis import strategies as st
 
 from loanrisk.clean import clean, normalise_region
 
@@ -65,10 +67,6 @@ def test_incoming_batch_rows_are_valid():
     assert out["age"].between(18, 100).all()
     assert (out["income"] >= 0).all()
     assert len(out) == 15
-
-
-from hypothesis import given
-from hypothesis import strategies as st
 
 
 @given(st.lists(st.text(max_size=12), min_size=1, max_size=30))

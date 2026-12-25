@@ -8,12 +8,15 @@ import pandas as pd
 VALID_REGIONS = {"North", "South", "East", "West", "Central"}
 NUMBER_COLUMNS = ("age", "income", "employment_years")
 
+
 def to_numbers(df: pd.DataFrame) -> pd.DataFrame:
     """Text in a number column becomes missing."""
     out = df.copy()
     for col in NUMBER_COLUMNS:
         out[col] = pd.to_numeric(out[col], errors="coerce")
     return out
+
+
 def normalise_region(df: pd.DataFrame) -> pd.DataFrame:
     """'  NORTH ' -> 'North'. Unknown regions become 'Unknown'."""
     out = df.copy()
