@@ -1,3 +1,4 @@
+
 name: CI
 
 on:
@@ -14,7 +15,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install black==26.10.1 flake8==7.5.0
-      -       - name: Black (formatting)
+      - name: Black (formatting)
         run: black --check --diff src tests
       - name: Flake8 (linting)
         run: flake8 src tests
