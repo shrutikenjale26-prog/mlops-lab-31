@@ -13,7 +13,12 @@ import pytest
 from hypothesis import given
 from hypothesis import strategies as st
 
-from loanrisk.clean import clean, normalise_region
+from loanrisk.clean import (
+    clean,
+    normalise_region,
+    drop_invalid_rows,
+    fill_missing,
+)
 
 INCOMING = Path(__file__).parent / "data" / "incoming_batch.csv"
 
@@ -31,13 +36,11 @@ def raw():
     )
 
 
-# Example 1: a unit test checks one small function with a known input.
 def test_normalise_region_fixes_case_and_spaces(raw):
     out = normalise_region(raw)
     assert out["region"].tolist() == ["North", "West", "Unknown", "East"]
 
 
-# Example 2: this week's real batch from the branches (personal to your roll number).
 def test_clean_handles_incoming_batch():
     out = clean(pd.read_csv(INCOMING))
     assert len(out) > 0
@@ -45,13 +48,13 @@ def test_clean_handles_incoming_batch():
 
 
 def test_drop_invalid_rows_removes_bad_age_and_income(raw):
-    out = clean(raw)
+    out = drop_invalid_rows(raw)
     assert len(out) == 2
     assert out["age"].between(18, 100).all()
 
 
 def test_fill_missing_leaves_no_nulls(raw):
-    out = clean(raw)
+    out = fill_missing(raw)
     assert out["income"].notna().all()
     assert out["employment_years"].notna().all()
 
